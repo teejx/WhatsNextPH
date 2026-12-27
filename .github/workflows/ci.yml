@@ -1,0 +1,94 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - development
+  pull_request:
+    branches:
+      - main
+      - development
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    name: Type-Check & Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npm run type-check
+
+      - name: Run unit & security tests (Vitest)
+        run: npm test
+
+  build:
+    name: Production Build Verification
+    runs-on: ubuntu-latest
+    needs: quality-and-tests
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js application
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://whatsnextph.com' }}
+          WORDPRESS_API_URL: ${{ vars.WORDPRESS_API_URL || 'https://cms.nextph.example/wp-json' }}
+          NEXT_PUBLIC_ADS_ENABLED: 'false'
+        run: npm run build
+
+  deploy:
+    name: Production Deployment (main)
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Trigger Hostinger Deploy Webhook (if configured)
+        env:
+          HOSTINGER_DEPLOY_WEBHOOK: ${{ secrets.HOSTINGER_DEPLOY_WEBHOOK }}
+        run: |
+          if [ -n "$HOSTINGER_DEPLOY_WEBHOOK" ]; then
+            echo "Triggering Hostinger deployment webhook..."
+            curl --fail --silent --show-error -X POST "$HOSTINGER_DEPLOY_WEBHOOK"
+            echo "Deployment webhook triggered successfully."
+          else
+            echo "All CI checks & production build passed."
+            echo "Hostinger GitHub auto-deploy will deploy the main branch automatically."
+            echo "Tip: Set the HOSTINGER_DEPLOY_WEBHOOK repository secret if you want GitHub Actions to trigger deployment only after CI passes."
+          fi
