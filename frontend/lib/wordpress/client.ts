@@ -1,5 +1,4 @@
 import { Article, PaginatedArticles, WPPostRaw, WPCategory, WPTag } from './types';
-import { SAMPLE_FIXTURES } from './fixtures';
 import { isGifImage, isVideoMedia, isTrustedVideoHost } from '../media';
 
 const WP_API_URL = process.env.WORDPRESS_API_URL || 'https://cms.nextph.example/wp-json';
@@ -404,39 +403,12 @@ export async function getArticles(options: {
       currentPage: page,
     };
   } catch (error) {
-    console.warn(`[WordPress API] Unable to connect to ${WP_API_URL}. Falling back to sample fixtures. Error:`, error instanceof Error ? error.message : error);
-
-    // Filter development sample fixtures
-    let filtered = [...SAMPLE_FIXTURES];
-
-    if (categorySlug) {
-      filtered = filtered.filter((a) => a.category.slug.toLowerCase() === categorySlug.toLowerCase());
-    }
-
-    if (tagSlug) {
-      filtered = filtered.filter((a) => a.tags.some((t) => t.slug.toLowerCase() === tagSlug.toLowerCase()));
-    }
-
-    if (search) {
-      const q = search.toLowerCase();
-      filtered = filtered.filter(
-        (a) =>
-          a.title.toLowerCase().includes(q) ||
-          a.excerpt.toLowerCase().includes(q) ||
-          a.category.name.toLowerCase().includes(q) ||
-          a.tags.some((t) => t.name.toLowerCase().includes(q))
-      );
-    }
-
-    const totalArticles = filtered.length;
-    const totalPages = Math.ceil(totalArticles / perPage) || 1;
-    const offset = (page - 1) * perPage;
-    const articles = filtered.slice(offset, offset + perPage);
+    console.warn(`[WordPress API] Unable to connect to ${WP_API_URL}. Error:`, error instanceof Error ? error.message : error);
 
     return {
-      articles,
-      totalPages,
-      totalArticles,
+      articles: [],
+      totalPages: 1,
+      totalArticles: 0,
       currentPage: page,
     };
   }
@@ -457,14 +429,12 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 
     const rawPosts: WPPostRaw[] = await res.json();
     if (!rawPosts || rawPosts.length === 0) {
-      const sample = SAMPLE_FIXTURES.find((a) => a.slug === slug);
-      return sample || null;
+      return null;
     }
 
     return transformWPPost(rawPosts[0]);
   } catch {
-    const sample = SAMPLE_FIXTURES.find((a) => a.slug === slug);
-    return sample || null;
+    return null;
   }
 }
 
@@ -483,7 +453,7 @@ export async function getTrendingStories(limit: number = 6): Promise<Article[]> 
     }
     throw new Error(`Trending endpoint status ${res.status}`);
   } catch {
-    return SAMPLE_FIXTURES.filter((a) => a.isTrending).slice(0, limit);
+    return [];
   }
 }
 
@@ -502,14 +472,10 @@ export async function getFeaturedStories(limit: number = 4): Promise<Article[]> 
       }
     }
   } catch {
-    // fallback
+    // WordPress unavailable
   }
 
-  const sampleFeatured = SAMPLE_FIXTURES.filter((a) => a.isFeatured);
-  if (sampleFeatured.length > 0) {
-    return sampleFeatured.slice(0, limit);
-  }
-  return SAMPLE_FIXTURES.slice(0, limit);
+  return [];
 }
 
 /**
@@ -524,17 +490,6 @@ export async function getFeaturedStory(): Promise<Article | null> {
  * Fetch dynamic tags from WordPress for the trending topics strip.
  */
 export async function getTags(limit: number = 10): Promise<WPTag[]> {
-  const editorialDefaults: WPTag[] = [
-    { id: 101, name: 'Tech', slug: 'tech', count: 12, description: '', link: '', taxonomy: 'post_tag' },
-    { id: 102, name: 'Travel', slug: 'travel', count: 9, description: '', link: '', taxonomy: 'post_tag' },
-    { id: 103, name: 'Lifestyle', slug: 'lifestyle', count: 8, description: '', link: '', taxonomy: 'post_tag' },
-    { id: 104, name: 'News', slug: 'news', count: 7, description: '', link: '', taxonomy: 'post_tag' },
-    { id: 105, name: 'Innovation', slug: 'innovation', count: 6, description: '', link: '', taxonomy: 'post_tag' },
-    { id: 106, name: 'Culture', slug: 'culture', count: 5, description: '', link: '', taxonomy: 'post_tag' },
-    { id: 107, name: 'Heritage', slug: 'heritage', count: 4, description: '', link: '', taxonomy: 'post_tag' },
-    { id: 108, name: 'Design', slug: 'design', count: 3, description: '', link: '', taxonomy: 'post_tag' },
-  ];
-
   try {
     const res = await fetchWP(`/wp/v2/tags?per_page=${limit}&orderby=count&order=desc`, {
       next: { revalidate: 1800, tags: ['tags'] },
@@ -542,14 +497,12 @@ export async function getTags(limit: number = 10): Promise<WPTag[]> {
     if (res.ok) {
       const tags: WPTag[] = await res.json();
       if (tags && tags.length > 0) {
-        const existingSlugs = new Set(tags.map((t) => t.slug.toLowerCase()));
-        const merged = [...tags, ...editorialDefaults.filter((d) => !existingSlugs.has(d.slug))];
-        return merged.slice(0, limit);
+        return tags.slice(0, limit);
       }
     }
   } catch {
-    // fallback
+    // WordPress unavailable
   }
 
-  return editorialDefaults.slice(0, limit);
+  return [];
 }
