@@ -10,6 +10,7 @@ const TRUSTED_VIDEO_HOSTS = [
   'nextph-cms.local',
   'cms.nextph.example',
   'whatsnextph',
+  'whatsnextph.com',
 ];
 
 /**
