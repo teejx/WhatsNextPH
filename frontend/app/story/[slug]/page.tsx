@@ -11,6 +11,7 @@ import { StoryCard } from '../../../components/StoryCard';
 import { NewsletterSection } from '../../../components/NewsletterSection';
 import { AdSlot } from '../../../components/AdSlot';
 import { isGifImage } from '../../../lib/media';
+import { getSiteUrl } from '../../../lib/site';
 
 interface StoryPageProps {
   params: Promise<{
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
     };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/story/${article.slug}`;
 
   return {
@@ -80,36 +81,66 @@ export default async function StoryDetailPage({ params }: StoryPageProps) {
   });
   const filteredRelated = relatedStories.filter((a) => a.slug !== article.slug).slice(0, 3);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const siteUrl = getSiteUrl();
   const storyUrl = `${siteUrl}/story/${article.slug}`;
 
-  // Structured Data (Schema.org NewsArticle JSON-LD)
+  // Structured Data (Schema.org NewsArticle + BreadcrumbList JSON-LD)
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: article.title,
-    description: article.excerpt,
-    image: [article.featuredImage.url],
-    datePublished: article.publishedAt,
-    dateModified: article.updatedAt,
-    author: [
+    '@graph': [
       {
-        '@type': 'Person',
-        name: article.author.name,
+        '@type': 'NewsArticle',
+        headline: article.title,
+        description: article.excerpt,
+        image: [article.featuredImage.url],
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt,
+        inLanguage: 'en-PH',
+        articleSection: article.category.name,
+        author: [
+          {
+            '@type': 'Person',
+            name: article.author.name,
+          },
+        ],
+        publisher: {
+          '@type': 'Organization',
+          name: 'WhatsNextPH',
+          url: siteUrl,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${siteUrl}/favicon.png`,
+          },
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': storyUrl,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: article.category.name,
+            item: `${siteUrl}/${article.category.slug}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: article.title,
+            item: storyUrl,
+          },
+        ],
       },
     ],
-    publisher: {
-      '@type': 'Organization',
-      name: "WHAT'S NEXT PH",
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteUrl}/logo.png`,
-      },
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': storyUrl,
-    },
   };
 
   return (

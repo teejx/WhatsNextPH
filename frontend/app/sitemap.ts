@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getArticles } from '../lib/wordpress/client';
+import { getSiteUrl } from '../lib/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const siteUrl = getSiteUrl();
 
   // Base static routes
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -11,6 +12,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'hourly',
       priority: 1.0,
+    },
+    {
+      url: `${siteUrl}/news`,
+      lastModified: new Date(),
+      changeFrequency: 'hourly',
+      priority: 0.9,
     },
     {
       url: `${siteUrl}/tech`,
