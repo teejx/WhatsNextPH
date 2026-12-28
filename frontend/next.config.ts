@@ -32,6 +32,14 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'whatsnextph.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.whatsnextph.com',
+      },
+      {
+        protocol: 'https',
         hostname: 'cms.nextph.example',
       },
       {
@@ -81,10 +89,14 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
+    const wpOrigin = process.env.WORDPRESS_API_URL
+      ? process.env.WORDPRESS_API_URL.replace(/\/wp-json\/?$/, '')
+      : 'https://psalm.whatsnextph.com';
+
     return [
       {
         source: '/wp-content/:path*',
-        destination: 'http://whatsnextph.local/wp-content/:path*',
+        destination: `${wpOrigin}/wp-content/:path*`,
       },
     ];
   },
