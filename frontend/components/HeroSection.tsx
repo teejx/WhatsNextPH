@@ -60,9 +60,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch pt-4 sm:pt-6 pb-8 sm:pb-10">
-      {/* Primary Featured Story Card (16:9 1080p Widescreen Carousel Container) */}
+      {/* Primary Featured Story Card (16:9 Widescreen Rectangle Carousel on Mobile & Desktop) */}
       <div
-        className="lg:col-span-8 group relative overflow-hidden rounded-xs bg-zinc-950 text-white w-full min-h-[340px] sm:aspect-[16/9] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-between shadow-md"
+        className="lg:col-span-8 group relative overflow-hidden rounded-xs bg-zinc-950 text-white w-full aspect-[16/9] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-between shadow-md"
         role="region"
         aria-roledescription="carousel"
         aria-label="Featured Stories Carousel"
@@ -132,10 +132,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Left-side Text Content Column with text drop shadows */}
-        <div className="relative z-20 flex flex-col justify-between p-5 sm:p-10 lg:p-12 w-full md:w-[68%] lg:w-[62%] min-h-full pointer-events-none pb-16 sm:pb-20">
+        <div className="relative z-20 flex flex-col justify-between p-3.5 sm:p-10 lg:p-12 w-full md:w-[68%] lg:w-[62%] h-full pointer-events-none pb-11 sm:pb-20">
           <div className="pointer-events-auto transition-opacity duration-500 ease-out">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-zinc-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
                 {currentStory.category.name}
               </span>
               {Boolean(currentStory.videoEmbedUrl || isVideoMedia(currentStory.featuredImage.url)) && (
@@ -144,24 +144,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
               )}
             </div>
-            <h1 className="mt-2.5 sm:mt-3 font-sans text-lg sm:text-2xl lg:text-3xl font-black leading-snug tracking-tight text-white group-hover:text-zinc-200 transition-colors drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)] line-clamp-3">
+            <h1 className="mt-1.5 sm:mt-3 font-sans text-sm sm:text-2xl lg:text-3xl font-black leading-snug tracking-tight text-white group-hover:text-zinc-200 transition-colors drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)] line-clamp-2 sm:line-clamp-3">
               <Link href={`/story/${currentStory.slug}`}>
                 {currentStory.title}
               </Link>
             </h1>
-            <p className="mt-3 sm:mt-4 text-xs sm:text-base text-zinc-100 leading-relaxed line-clamp-2 sm:line-clamp-3 max-w-md drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+            <p className="hidden sm:block mt-3 sm:mt-4 text-xs sm:text-base text-zinc-100 leading-relaxed line-clamp-2 sm:line-clamp-3 max-w-md drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
               {currentStory.excerpt}
             </p>
           </div>
 
           {/* Bottom-left: Read More CTA */}
-          <div className="mt-6 sm:mt-8 pointer-events-auto">
+          <div className="mt-2 sm:mt-8 pointer-events-auto">
             <Link
               href={`/story/${currentStory.slug}`}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white transition-transform hover:translate-x-1 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-white transition-transform hover:translate-x-1 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
             >
               <span>Read More</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             </Link>
           </div>
         </div>
@@ -169,7 +169,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Middle Bottom Pagination Controls */}
         {totalStories > 1 && (
           <div
-            className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 pointer-events-auto"
+            className="absolute bottom-2.5 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 sm:gap-2.5 pointer-events-auto"
             role="group"
             aria-label="Slide controls"
           >
