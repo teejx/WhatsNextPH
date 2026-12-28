@@ -385,7 +385,7 @@ export async function getArticles(options: {
     }
 
     const res = await fetchWP(`/wp/v2/posts?${params.toString()}`, {
-      next: { revalidate: 300, tags: ['posts'] },
+      next: { revalidate: 60, tags: ['posts'] },
     });
 
     if (!res.ok) {
@@ -420,7 +420,7 @@ export async function getArticles(options: {
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   try {
     const res = await fetchWP(`/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed=1`, {
-      next: { revalidate: 300, tags: ['posts', `post-${slug}`] },
+      next: { revalidate: 60, tags: ['posts', `post-${slug}`] },
     });
 
     if (!res.ok) {
@@ -444,7 +444,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 export async function getTrendingStories(limit: number = 6): Promise<Article[]> {
   try {
     const res = await fetchWP(`/nextph/v1/trending?limit=${limit}&_embed=1`, {
-      next: { revalidate: 300, tags: ['posts'] },
+      next: { revalidate: 60, tags: ['posts'] },
     });
 
     if (res.ok) {
@@ -463,7 +463,7 @@ export async function getTrendingStories(limit: number = 6): Promise<Article[]> 
 export async function getFeaturedStories(limit: number = 4): Promise<Article[]> {
   try {
     const res = await fetchWP(`/wp/v2/posts?per_page=${limit}&_embed=1`, {
-      next: { revalidate: 300, tags: ['posts'] },
+      next: { revalidate: 60, tags: ['posts'] },
     });
     if (res.ok) {
       const rawPosts: WPPostRaw[] = await res.json();
