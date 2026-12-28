@@ -1,19 +1,36 @@
 import type { Metadata } from 'next';
-import { Newsreader, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import '../styles/globals.css';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CookieBanner } from '../components/CookieBanner';
 import { getSiteUrl } from '../lib/site';
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
+const newsreader = localFont({
+  src: [
+    {
+      path: './fonts/newsreader-latin-opsz-normal.woff2',
+      weight: '200 800',
+      style: 'normal',
+    },
+    {
+      path: './fonts/newsreader-latin-opsz-italic.woff2',
+      weight: '200 800',
+      style: 'italic',
+    },
+  ],
   variable: '--font-editorial-serif',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: [
+    {
+      path: './fonts/inter-latin-wght-normal.woff2',
+      weight: '100 900',
+      style: 'normal',
+    },
+  ],
   variable: '--font-editorial-sans',
   display: 'swap',
 });

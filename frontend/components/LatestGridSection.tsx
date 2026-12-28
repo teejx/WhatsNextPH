@@ -177,7 +177,7 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
                 Stay in the Loop
               </span>
               <h3 className="mt-2 font-sans text-2xl font-black text-white leading-tight">
-                Get the latest from NEXT PH
+                Get the latest from Whats Next PH
               </h3>
               <p className="mt-2 text-xs text-zinc-300 leading-relaxed">
                 Tech, lifestyle, travel and trending — straight to your inbox.
@@ -253,7 +253,7 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
               </a>
             </div>
             <span className="mt-3 block text-xs font-bold text-zinc-900 dark:text-zinc-100 tracking-wider">
-              #WhatsNEXTPH
+              #WhatsNextPH
             </span>
           </div>
         </div>
