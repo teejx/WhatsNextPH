@@ -227,7 +227,7 @@ export default async function StoryDetailPage({ params }: StoryPageProps) {
                 [&>iframe]:my-8 [&>iframe]:w-full [&>iframe]:aspect-video [&>iframe]:rounded-xs [&>iframe]:bg-black
                 [&>figure.wp-block-embed]:my-8 [&>figure.wp-block-embed]:w-full
                 [&_.wp-block-embed__wrapper]:relative [&_.wp-block-embed__wrapper]:aspect-video [&_.wp-block-embed__wrapper>iframe]:absolute [&_.wp-block-embed__wrapper>iframe]:inset-0 [&_.wp-block-embed__wrapper>iframe]:h-full [&_.wp-block-embed__wrapper>iframe]:w-full [&_.wp-block-embed__wrapper>iframe]:rounded-xs
-                [&_a]:text-blue-600 dark:[&_a]:text-blue-400 [&_a]:underline [&_a]:decoration-blue-500/70 dark:[&_a]:decoration-blue-400/60 [&_a]:underline-offset-4 hover:[&_a]:text-blue-800 dark:hover:[&_a]:text-blue-300 hover:[&_a]:decoration-blue-800 dark:hover:[&_a]:decoration-blue-300 [&_a]:transition-colors"
+                [&_a]:text-blue-600 dark:[&_a]:text-blue-400 [&_a]:underline [&_a]:decoration-blue-500/70 dark:[&_a]:decoration-blue-400/60 [&_a]:underline-offset-4 hover:[&_a]:text-blue-800 dark:hover:[&_a]:text-blue-300 hover:[&_a]:decoration-blue-800 dark:hover:[&_a]:decoration-blue-300 [&_a]:transition-colors [&_a]:break-words break-words"
               dangerouslySetInnerHTML={{ __html: article.contentHtml }}
             />
 
