@@ -1,9 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Laptop, Shirt, Plane, Newspaper, ArrowRight } from 'lucide-react';
+import { Newspaper, Laptop, Sparkles, Plane, ArrowRight } from 'lucide-react';
 
 const CATEGORIES = [
+  {
+    name: 'NEWS',
+    slug: 'news',
+    icon: Newspaper,
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+    alt: 'Metropolitan skyscrapers and news media towers',
+  },
   {
     name: 'TECH',
     slug: 'tech',
@@ -12,11 +19,11 @@ const CATEGORIES = [
     alt: 'Laptop and workspace keyboard',
   },
   {
-    name: 'FASHION',
+    name: 'LIFESTYLE',
     slug: 'lifestyle',
-    icon: Shirt,
+    icon: Sparkles,
     image: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80',
-    alt: 'Minimalist clothing rack wardrobe',
+    alt: 'Contemporary lifestyle and culture',
   },
   {
     name: 'TRAVEL',
@@ -24,13 +31,6 @@ const CATEGORIES = [
     icon: Plane,
     image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80',
     alt: 'Airplane wing over sunlit clouds',
-  },
-  {
-    name: 'NEWS',
-    slug: 'news',
-    icon: Newspaper,
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-    alt: 'Metropolitan skyscrapers and news media towers',
   },
 ];
 

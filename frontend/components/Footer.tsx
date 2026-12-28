@@ -39,13 +39,13 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/travel" className="text-zinc-400 hover:text-white transition-colors">
-                  Archipelago Travel
+                <Link href="/lifestyle" className="text-zinc-400 hover:text-white transition-colors">
+                  Culture & Lifestyle
                 </Link>
               </li>
               <li>
-                <Link href="/lifestyle" className="text-zinc-400 hover:text-white transition-colors">
-                  Culture & Lifestyle
+                <Link href="/travel" className="text-zinc-400 hover:text-white transition-colors">
+                  Archipelago Travel
                 </Link>
               </li>
               <li>
