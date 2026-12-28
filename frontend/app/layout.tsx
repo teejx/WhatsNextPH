@@ -4,6 +4,7 @@ import '../styles/globals.css';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { CookieBanner } from '../components/CookieBanner';
+import { getSiteUrl } from '../lib/site';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
@@ -17,45 +18,69 @@ const inter = Inter({
   display: 'swap',
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'WhatsNextPH',
     template: '%s | WhatsNextPH',
   },
   description:
-    'WhatsNextPH is a modern Filipino digital magazine covering technology innovations, archipelago travel, contemporary lifestyle, and curated trending stories.',
-  keywords: ['Philippines', 'Filipino', 'Technology', 'Travel', 'Lifestyle', 'Trending', 'Digital Magazine'],
-  authors: [{ name: 'WhatsNextPH Editorial Desk' }],
+    'WhatsNextPH is a modern Filipino digital magazine covering Philippine news, technology innovations, archipelago travel, contemporary lifestyle, and curated trending stories.',
+  keywords: [
+    'WhatsNextPH',
+    'Philippines',
+    'Philippine News',
+    'Filipino',
+    'Technology',
+    'Travel',
+    'Lifestyle',
+    'Trending',
+    'Digital Magazine',
+  ],
+  authors: [{ name: 'WhatsNextPH Editorial Desk', url: siteUrl }],
   creator: 'WhatsNextPH',
+  publisher: 'WhatsNextPH',
+  alternates: {
+    canonical: '/',
+    types: {
+      'application/rss+xml': `${siteUrl}/feed.xml`,
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'en_PH',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    url: siteUrl,
     siteName: 'WhatsNextPH',
     title: 'WhatsNextPH',
     description:
-      'Curated stories in technology breakthroughs, archipelago journeys, and contemporary culture from the Philippines.',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'WhatsNextPH',
-      },
-    ],
+      'Curated stories in news, technology breakthroughs, archipelago journeys, and contemporary culture from the Philippines.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'WhatsNextPH',
     description:
-      'Curated stories in technology breakthroughs, archipelago journeys, and contemporary culture from the Philippines.',
-    images: ['/og-image.jpg'],
+      'Curated stories in news, technology breakthroughs, archipelago journeys, and contemporary culture from the Philippines.',
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png' },
@@ -73,6 +98,39 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${inter.variable}`}>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'Organization',
+                  '@id': `${siteUrl}/#organization`,
+                  name: 'WhatsNextPH',
+                  url: siteUrl,
+                  logo: {
+                    '@type': 'ImageObject',
+                    url: `${siteUrl}/favicon.png`,
+                  },
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': `${siteUrl}/#website`,
+                  url: siteUrl,
+                  name: 'WhatsNextPH',
+                  publisher: { '@id': `${siteUrl}/#organization` },
+                  inLanguage: 'en-PH',
+                  potentialAction: {
+                    '@type': 'SearchAction',
+                    target: `${siteUrl}/search?q={search_term_string}`,
+                    'query-input': 'required name=search_term_string',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`,

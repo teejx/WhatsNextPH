@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { getArticles } from '../../lib/wordpress/client';
+import { getSiteUrl } from '../../lib/site';
 
 export async function GET() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const siteUrl = getSiteUrl();
   const { articles } = await getArticles({ perPage: 25 });
 
   const rssItems = articles
@@ -23,7 +24,7 @@ export async function GET() {
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>WHAT&apos;S NEXT PH — Modern Filipino Digital Magazine</title>
+    <title>WhatsNextPH</title>
     <link>${siteUrl}</link>
     <description>Curated stories in technology breakthroughs, archipelago journeys, and contemporary culture from the Philippines.</description>
     <language>en-PH</language>
