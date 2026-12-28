@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Laptop, Plane, Shirt, Radio, ShieldCheck, ArrowRight, Zap } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: "About WHAT'S NEXT PH — Filipino Digital Magazine",
+  title: 'About',
   description:
     "Learn about WHAT'S NEXT PH, our editorial mission, coverage pillars, and dedication to modern Filipino digital journalism.",
 };

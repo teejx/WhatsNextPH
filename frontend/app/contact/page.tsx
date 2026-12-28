@@ -4,7 +4,7 @@ import { Mail, MapPin, Send, Clock, Shield } from 'lucide-react';
 import { ContactForm } from '../../components/ContactForm';
 
 export const metadata: Metadata = {
-  title: "Contact the WHAT'S NEXT PH Editorial Desk",
+  title: 'Contact',
   description: "Get in touch with the WHAT'S NEXT PH team for story tips, editorial pitches, press inquiries, and reader feedback.",
 };
 
@@ -41,7 +41,7 @@ export default function ContactPage() {
                     Story Leads & News Tips
                   </strong>
                   <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400 select-all">
-                    editor@whatsnextph.local
+                    editor@whatsnextph.com
                   </span>
                   <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
                     For time-sensitive reports, breaking developments, or encrypted documents.
@@ -58,7 +58,7 @@ export default function ContactPage() {
                     Freelance Pitch Desk
                   </strong>
                   <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400 select-all">
-                    pitches@whatsnextph.local
+                    pitches@whatsnextph.com
                   </span>
                   <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
                     Include a 2-paragraph premise, intended primary sources, and 2 sample writing links.

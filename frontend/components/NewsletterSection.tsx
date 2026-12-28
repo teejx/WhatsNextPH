@@ -107,7 +107,7 @@ export const NewsletterSection: React.FC = () => {
                   type="email"
                   id="newsletter-email"
                   required
-                  placeholder="Enter your email (e.g. editor@whatsnextph.ph)"
+                  placeholder="Enter your email (e.g. editor@whatsnextph.com)"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-xs border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-4 py-3 text-sm text-zinc-950 dark:text-zinc-50 placeholder-zinc-400 dark:placeholder-zinc-500 transition-colors focus:border-zinc-950 dark:focus:border-zinc-100 focus:ring-2 focus:ring-zinc-950 dark:focus:ring-zinc-100 focus:outline-hidden"
