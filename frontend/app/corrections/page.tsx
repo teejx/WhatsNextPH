@@ -95,7 +95,7 @@ export default function CorrectionsPage() {
         </h3>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
           If you detect a factual error in any WHAT&apos;S NEXT PH article, please email our accountability desk at{' '}
-          <strong className="text-zinc-950 dark:text-zinc-50 select-all font-mono text-xs">corrections@whatsnextph.com</strong> or submit through our contact desk.
+          <strong className="text-zinc-950 dark:text-zinc-50 select-all font-mono text-xs">editor@whatsnextph.com</strong> or submit through our contact desk.
         </p>
         <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
           Please include the story URL, headline, the exact paragraph in question, and links or documentation supporting the correct information.
@@ -109,7 +109,7 @@ export default function CorrectionsPage() {
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <a
-            href="mailto:corrections@whatsnextph.com"
+            href="mailto:editor@whatsnextph.com"
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors"
           >
             <Mail className="h-3.5 w-3.5" />

@@ -88,11 +88,6 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/tag/tag-test" className="text-zinc-400 hover:text-white transition-colors">
-                  #TagTest
-                </Link>
-              </li>
-              <li>
                 <Link href="/tag/innovation" className="text-zinc-400 hover:text-white transition-colors">
                   #Innovation
                 </Link>
