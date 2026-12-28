@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
         },
         body: JSON.stringify({
           email: email.trim(),
-          tags: ['nextph-web'],
+          tags: ['whatsnextph-web'],
         }),
       });
 

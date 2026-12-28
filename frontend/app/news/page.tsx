@@ -7,7 +7,7 @@ import { AdSlot } from '../../components/AdSlot';
 import { Pagination } from '../../components/Pagination';
 
 export const metadata: Metadata = {
-  title: 'News & National Dispatches — NextPH',
+  title: 'News & National Dispatches',
   description:
     'Authoritative coverage of Philippine national news, geopolitical developments, infrastructure, policy breakthroughs, and public affairs.',
 };

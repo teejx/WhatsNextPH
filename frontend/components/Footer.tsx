@@ -136,10 +136,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 border-t border-zinc-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
-          <p>© {new Date().getFullYear()} WHAT&apos;S NEXT PH Media. All rights reserved.</p>
-          <p className="text-center sm:text-right font-mono text-[11px]">
-            Cloudflare Workers & Headless WordPress
-          </p>
+          <p>© {new Date().getFullYear()} WhatsNextPH Media. All rights reserved.</p>
         </div>
       </div>
     </footer>

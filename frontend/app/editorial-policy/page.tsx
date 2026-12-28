@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CheckCircle2, Shield, Eye, Cpu, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: "Editorial Policy & Standards — WHAT'S NEXT PH",
+  title: 'Editorial Policy & Standards',
   description: 'Our journalistic principles, fact-checking methodology, attribution standards, and ethical independence.',
 };
 
