@@ -256,49 +256,51 @@ export default async function StoryDetailPage({ params }: StoryPageProps) {
               <ShareButtons title={article.title} url={storyUrl} />
             </div>
 
-            {/* Author Bio Box */}
-            <div
-              className={`mt-10 rounded-xs border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-5 flex flex-col sm:flex-row items-center ${
-                article.author.bio ? 'sm:items-start' : 'sm:items-center'
-              } gap-4 text-center sm:text-left`}
-            >
-              {article.author.avatarUrl ? (
-                <div
-                  className={`relative ${
-                    article.author.bio ? 'h-16 w-16' : 'h-12 w-12'
-                  } overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-700`}
-                >
-                  <Image
-                    src={article.author.avatarUrl}
-                    alt={article.author.name}
-                    fill
-                    sizes={article.author.bio ? '64px' : '48px'}
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <div
-                  className={`${
-                    article.author.bio ? 'h-16 w-16 text-xl' : 'h-12 w-12 text-base'
-                  } rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-bold uppercase shrink-0`}
-                >
-                  {article.author.name.charAt(0)}
-                </div>
-              )}
-              <div>
-                <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <h4 className="text-sm font-bold text-zinc-950 dark:text-zinc-50">{article.author.name}</h4>
-                  <span className="rounded-full bg-zinc-200 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-                    Author
-                  </span>
-                </div>
-                {article.author.bio && (
-                  <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    {article.author.bio}
-                  </p>
+            {/* Author Bio Box (hidden per-post when "Hide Author Box" is checked in WordPress) */}
+            {!article.hideAuthor && (
+              <div
+                className={`mt-10 rounded-xs border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-5 flex flex-col sm:flex-row items-center ${
+                  article.author.bio ? 'sm:items-start' : 'sm:items-center'
+                } gap-4 text-center sm:text-left`}
+              >
+                {article.author.avatarUrl ? (
+                  <div
+                    className={`relative ${
+                      article.author.bio ? 'h-16 w-16' : 'h-12 w-12'
+                    } overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-700`}
+                  >
+                    <Image
+                      src={article.author.avatarUrl}
+                      alt={article.author.name}
+                      fill
+                      sizes={article.author.bio ? '64px' : '48px'}
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`${
+                      article.author.bio ? 'h-16 w-16 text-xl' : 'h-12 w-12 text-base'
+                    } rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-bold uppercase shrink-0`}
+                  >
+                    {article.author.name.charAt(0)}
+                  </div>
                 )}
+                <div>
+                  <div className="flex items-center justify-center sm:justify-start gap-2">
+                    <h4 className="text-sm font-bold text-zinc-950 dark:text-zinc-50">{article.author.name}</h4>
+                    <span className="rounded-full bg-zinc-200 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                      Author
+                    </span>
+                  </div>
+                  {article.author.bio && (
+                    <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {article.author.bio}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right Rail: Contextual Editorial Sidebar (Desktop Sticky) */}

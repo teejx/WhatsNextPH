@@ -340,6 +340,7 @@ export function transformWPPost(post: WPPostRaw): Article {
     },
     isFeatured: Boolean(post.meta?._nextph_is_featured),
     isTrending: Boolean(post.meta?._nextph_is_trending),
+    hideAuthor: Boolean(post.meta?._nextph_hide_author),
     videoEmbedUrl: extractedVideoUrl ? normalizeMediaUrl(extractedVideoUrl) : null,
   };
 }

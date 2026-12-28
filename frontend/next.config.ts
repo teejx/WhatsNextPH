@@ -97,7 +97,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const wpOrigin = process.env.WORDPRESS_API_URL
       ? process.env.WORDPRESS_API_URL.replace(/\/wp-json\/?$/, '')
-      : 'https://psalm.whatsnextph.com';
+      : 'https://psalmmateo.whatsnextph.com';
 
     return [
       {

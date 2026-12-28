@@ -65,6 +65,7 @@ export interface WPPostRaw {
   meta?: {
     _nextph_is_featured?: boolean;
     _nextph_is_trending?: boolean;
+    _nextph_hide_author?: boolean;
     [key: string]: unknown;
   };
   _embedded?: {
@@ -75,7 +76,7 @@ export interface WPPostRaw {
 }
 
 /**
- * Normalized Article structure for NextPH frontend components.
+ * Normalized Article structure for WhatsNextPH frontend components.
  */
 export interface Article {
   id: string;
@@ -111,6 +112,7 @@ export interface Article {
   };
   isFeatured?: boolean;
   isTrending?: boolean;
+  hideAuthor?: boolean;
   videoEmbedUrl?: string | null;
 }
 
