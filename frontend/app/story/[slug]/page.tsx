@@ -227,7 +227,7 @@ export default async function StoryDetailPage({ params }: StoryPageProps) {
                 [&>iframe]:my-8 [&>iframe]:w-full [&>iframe]:aspect-video [&>iframe]:rounded-xs [&>iframe]:bg-black
                 [&>figure.wp-block-embed]:my-8 [&>figure.wp-block-embed]:w-full
                 [&_.wp-block-embed__wrapper]:relative [&_.wp-block-embed__wrapper]:aspect-video [&_.wp-block-embed__wrapper>iframe]:absolute [&_.wp-block-embed__wrapper>iframe]:inset-0 [&_.wp-block-embed__wrapper>iframe]:h-full [&_.wp-block-embed__wrapper>iframe]:w-full [&_.wp-block-embed__wrapper>iframe]:rounded-xs
-                [&>a]:text-zinc-950 dark:[&>a]:text-zinc-100 [&>a]:underline [&>a]:decoration-zinc-400 dark:[&>a]:decoration-zinc-600 [&>a]:underline-offset-4 hover:[&>a]:decoration-zinc-950 dark:hover:[&>a]:decoration-zinc-100"
+                [&_a]:text-blue-600 dark:[&_a]:text-blue-400 [&_a]:underline [&_a]:decoration-blue-500/70 dark:[&_a]:decoration-blue-400/60 [&_a]:underline-offset-4 hover:[&_a]:text-blue-800 dark:hover:[&_a]:text-blue-300 hover:[&_a]:decoration-blue-800 dark:hover:[&_a]:decoration-blue-300 [&_a]:transition-colors"
               dangerouslySetInnerHTML={{ __html: article.contentHtml }}
             />
 
@@ -257,19 +257,31 @@ export default async function StoryDetailPage({ params }: StoryPageProps) {
             </div>
 
             {/* Author Bio Box */}
-            <div className="mt-10 rounded-xs border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+            <div
+              className={`mt-10 rounded-xs border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-5 flex flex-col sm:flex-row items-center ${
+                article.author.bio ? 'sm:items-start' : 'sm:items-center'
+              } gap-4 text-center sm:text-left`}
+            >
               {article.author.avatarUrl ? (
-                <div className="relative h-16 w-16 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-700">
+                <div
+                  className={`relative ${
+                    article.author.bio ? 'h-16 w-16' : 'h-12 w-12'
+                  } overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-700`}
+                >
                   <Image
                     src={article.author.avatarUrl}
                     alt={article.author.name}
                     fill
-                    sizes="64px"
+                    sizes={article.author.bio ? '64px' : '48px'}
                     className="object-cover"
                   />
                 </div>
               ) : (
-                <div className="h-16 w-16 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-bold text-xl uppercase shrink-0">
+                <div
+                  className={`${
+                    article.author.bio ? 'h-16 w-16 text-xl' : 'h-12 w-12 text-base'
+                  } rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-bold uppercase shrink-0`}
+                >
                   {article.author.name.charAt(0)}
                 </div>
               )}
