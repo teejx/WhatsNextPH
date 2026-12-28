@@ -1,8 +1,8 @@
 {
-  "name": "nextph",
+  "name": "whatsnextph",
   "version": "1.0.0",
   "private": true,
-  "description": "NextPH — Modern Filipino Digital Magazine",
+  "description": "WhatsNextPH — Modern Filipino Digital Magazine",
   "scripts": {
     "dev": "npm run dev --prefix frontend",
     "build": "npm run build --prefix frontend",
@@ -22,6 +22,6 @@
     "editorial-magazine",
     "philippines"
   ],
-  "author": "NextPH Media",
+  "author": "WhatsNextPH Media",
   "license": "MIT"
 }

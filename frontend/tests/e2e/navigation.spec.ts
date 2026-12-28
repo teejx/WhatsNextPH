@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('NextPH Editorial Platform Smoke & E2E Tests', () => {
+test.describe('WhatsNextPH Editorial Platform Smoke & E2E Tests', () => {
   test('homepage renders masthead, edition bar, hero story, and trending section', async ({ page }) => {
     await page.goto('/');
 

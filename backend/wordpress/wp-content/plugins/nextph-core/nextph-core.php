@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name: NextPH Core
- * Plugin URI: https://nextph.example
- * Description: Core headless CMS capabilities for NextPH: trending/featured metadata, safe REST endpoints, role restrictions, and cache revalidation webhooks.
- * Version: 1.0.0
- * Author: NextPH Engineering
+ * Plugin Name: WhatsNextPH Core
+ * Plugin URI: https://whatsnextph.com
+ * Description: Core headless CMS capabilities for WhatsNextPH: trending/featured metadata, author visibility, safe REST endpoints, role restrictions, and cache revalidation webhooks.
+ * Version: 1.1.0
+ * Author: WhatsNextPH Engineering
  * License: GPL-2.0-or-later
  */
 
@@ -60,6 +60,17 @@ class NextPH_Core {
             },
             'sanitize_callback' => 'rest_sanitize_boolean',
             'description'  => 'Designates this post as an editor-curated trending story.',
+        ]);
+
+        register_post_meta('post', '_nextph_hide_author', [
+            'show_in_rest' => true,
+            'single'       => true,
+            'type'         => 'boolean',
+            'auth_callback' => function() {
+                return current_user_can('edit_posts');
+            },
+            'sanitize_callback' => 'rest_sanitize_boolean',
+            'description'  => 'Hides the author bio box on the article page (useful for press releases).',
         ]);
     }
 
@@ -219,7 +230,7 @@ class NextPH_Core {
     public function add_editorial_meta_box() {
         add_meta_box(
             'nextph_editorial_meta',
-            'NextPH Editorial Curation',
+            'WhatsNextPH Editorial Curation',
             [$this, 'render_editorial_meta_box'],
             'post',
             'side',
@@ -234,6 +245,7 @@ class NextPH_Core {
         wp_nonce_field('nextph_save_editorial_meta', 'nextph_editorial_nonce');
         $is_featured = get_post_meta($post->ID, '_nextph_is_featured', true);
         $is_trending = get_post_meta($post->ID, '_nextph_is_trending', true);
+        $hide_author = get_post_meta($post->ID, '_nextph_hide_author', true);
         $video_url = get_post_meta($post->ID, 'video_url', true);
         ?>
         <div style="padding: 6px 0;">
@@ -253,6 +265,15 @@ class NextPH_Core {
                 </label>
                 <br>
                 <small style="color: #666;">Adds this story to the numbered Trending rankings list.</small>
+            </p>
+            <hr style="margin: 10px 0; border: 0; border-top: 1px solid #ddd;" />
+            <p>
+                <label>
+                    <input type="checkbox" name="_nextph_hide_author" value="1" <?php checked($hide_author, 1); ?> />
+                    <strong>Hide Author Box</strong>
+                </label>
+                <br>
+                <small style="color: #666;">Hides the author card at the bottom of this article (ideal for press releases).</small>
             </p>
             <hr style="margin: 10px 0; border: 0; border-top: 1px solid #ddd;" />
             <p>
@@ -282,9 +303,11 @@ class NextPH_Core {
 
         $is_featured = isset($_POST['_nextph_is_featured']) ? 1 : 0;
         $is_trending = isset($_POST['_nextph_is_trending']) ? 1 : 0;
+        $hide_author = isset($_POST['_nextph_hide_author']) ? 1 : 0;
 
         update_post_meta($post_id, '_nextph_is_featured', $is_featured);
         update_post_meta($post_id, '_nextph_is_trending', $is_trending);
+        update_post_meta($post_id, '_nextph_hide_author', $hide_author);
 
         if (isset($_POST['video_url'])) {
             update_post_meta($post_id, 'video_url', esc_url_raw($_POST['video_url']));
