@@ -280,10 +280,11 @@ export default async function StoryDetailPage({ params }: StoryPageProps) {
                     Author
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  {article.author.bio ||
-                    `${article.author.name} is a contributing writer at WHAT'S NEXT PH covering cutting-edge developments, news, and deep analysis.`}
-                </p>
+                {article.author.bio && (
+                  <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    {article.author.bio}
+                  </p>
+                )}
               </div>
             </div>
           </div>
