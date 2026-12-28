@@ -1,11 +1,13 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { AdSlot } from '../components/AdSlot';
 import { ShareButtons } from '../components/ShareButtons';
 import { HeroSection } from '../components/HeroSection';
 import { Article } from '../lib/wordpress/types';
 import { ArticleCardSkeleton, HeroSkeleton, ArticlePageSkeleton } from '../components/skeletons';
+import { CookieBanner } from '../components/CookieBanner';
+import { getCookiePreferences, openCookieSettings } from '../lib/cookies';
 
 describe('Frontend Component Guarantees', () => {
   const originalEnv = process.env;
@@ -139,6 +141,54 @@ describe('Frontend Component Guarantees', () => {
       const article = container.querySelector('article');
       expect(article).toHaveAttribute('aria-hidden', 'true');
       expect(article?.className).toContain('animate-pulse');
+    });
+  });
+
+  describe('CookieBanner Customization', () => {
+    beforeEach(() => {
+      window.localStorage.clear();
+    });
+
+    it('opens customization modal via openCookieSettings and saves custom preferences', () => {
+      render(<CookieBanner />);
+      fireEvent(window, new CustomEvent('whatsnextph:open-cookie-settings'));
+
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByText('Customize Cookie Preferences')).toBeInTheDocument();
+
+      const essentialSwitch = screen.getByLabelText('Toggle Strictly Necessary cookies');
+      expect(essentialSwitch).toBeDisabled();
+      expect(essentialSwitch).toHaveAttribute('aria-checked', 'true');
+
+      const analyticsSwitch = screen.getByLabelText('Toggle Analytics & Performance cookies');
+      expect(analyticsSwitch).toHaveAttribute('aria-checked', 'false');
+      fireEvent.click(analyticsSwitch);
+      expect(analyticsSwitch).toHaveAttribute('aria-checked', 'true');
+
+      fireEvent.click(screen.getByText('Save Preferences'));
+
+      const saved = getCookiePreferences();
+      expect(saved).not.toBeNull();
+      expect(saved?.essential).toBe(true);
+      expect(saved?.preferences).toBe(true);
+      expect(saved?.analytics).toBe(true);
+      expect(saved?.marketing).toBe(false);
+    });
+
+    it('reopens with previously saved preferences when openCookieSettings is called', () => {
+      render(<CookieBanner />);
+      act(() => {
+        openCookieSettings();
+      });
+
+      fireEvent.click(screen.getByText('Reject Non-Essential'));
+      expect(getCookiePreferences()?.preferences).toBe(false);
+
+      act(() => {
+        openCookieSettings();
+      });
+      const prefsSwitch = screen.getByLabelText('Toggle Preferences & Display cookies');
+      expect(prefsSwitch).toHaveAttribute('aria-checked', 'false');
     });
   });
 });

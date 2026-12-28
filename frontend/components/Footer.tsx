@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { CookieSettingsButton } from './CookieSettingsButton';
 
 export const Footer: React.FC = () => {
   return (
@@ -129,6 +130,9 @@ export const Footer: React.FC = () => {
                 <Link href="/privacy-policy" className="text-zinc-400 hover:text-white transition-colors">
                   Privacy Policy
                 </Link>
+              </li>
+              <li>
+                <CookieSettingsButton />
               </li>
             </ul>
           </div>
