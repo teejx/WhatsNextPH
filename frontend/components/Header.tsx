@@ -135,12 +135,12 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xs transition-colors duration-300">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8 relative">
-        {/* Brand Wordmark */}
-        <div className="flex items-center gap-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8 relative">
+        {/* Brand Wordmark (hidden on mobile while search bar is open to prevent overflow) */}
+        <div className={`${searchOpen ? 'hidden sm:flex' : 'flex'} items-center gap-8 min-w-0`}>
           <Link
             href="/"
-            className="group flex items-center font-sans text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 transition-opacity hover:opacity-80"
+            className="group flex items-center whitespace-nowrap shrink-0 font-sans text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 transition-opacity hover:opacity-80"
           >
             <span>WHAT&apos;S NEXT</span>
             <span className="text-zinc-400 dark:text-zinc-500 font-light ml-1.5 text-lg sm:text-xl">PH</span>
@@ -175,11 +175,11 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Right Actions & Live Search Line */}
-        <div className="flex items-center gap-3">
+        <div className={`flex items-center gap-3 ${searchOpen ? 'w-full sm:w-auto min-w-0' : 'shrink-0'}`}>
           {searchOpen ? (
             /* Search Line & Live Dropdown Container */
-            <div ref={searchContainerRef} className="relative flex items-center">
-              <div className="flex items-center w-60 sm:w-80 md:w-96 border-b border-zinc-900 dark:border-zinc-100 pb-1.5 transition-all">
+            <div ref={searchContainerRef} className="relative flex flex-1 sm:flex-none items-center min-w-0">
+              <div className="flex flex-1 min-w-0 items-center sm:w-80 md:w-96 border-b border-zinc-900 dark:border-zinc-100 pb-1.5 transition-all">
                 <Search className="h-4 w-4 text-zinc-950 dark:text-zinc-100 mr-2 shrink-0" />
                 <input
                   ref={searchInputRef}
@@ -215,7 +215,7 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="ml-2.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 text-xs font-bold uppercase tracking-wider p-1 outline-none focus:outline-none cursor-pointer"
+                className="ml-2.5 shrink-0 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 text-xs font-bold uppercase tracking-wider p-1 outline-none focus:outline-none cursor-pointer"
                 aria-label="Close search"
               >
                 Close
@@ -223,7 +223,7 @@ export const Header: React.FC = () => {
 
               {/* Instant Search Results Dropdown */}
               {(searchQuery.trim().length > 0 || searchResults.length > 0) && (
-                <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 md:w-[440px] rounded-xs border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl z-50 overflow-hidden divide-y divide-zinc-100 dark:divide-zinc-800 max-h-[480px] overflow-y-auto animate-in fade-in-50 zoom-in-95">
+                <div className="absolute left-0 right-0 sm:left-auto sm:right-0 top-full mt-2 w-full sm:w-96 md:w-[440px] rounded-xs border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl z-50 overflow-hidden divide-y divide-zinc-100 dark:divide-zinc-800 max-h-[480px] overflow-y-auto animate-in fade-in-50 zoom-in-95">
                   {/* Matching Categories Pill Section */}
                   {matchingCategories.length > 0 && (
                     <div className="p-3 bg-zinc-50/70 dark:bg-zinc-950/60">
@@ -335,7 +335,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="rounded-full p-2 text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white focus-visible:outline-2 focus-visible:outline-black md:hidden cursor-pointer"
+            className="shrink-0 rounded-full p-2 text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white focus-visible:outline-2 focus-visible:outline-black md:hidden cursor-pointer"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
           >

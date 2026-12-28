@@ -161,14 +161,14 @@ export default function PrivacyPolicyPage() {
           </div>
           <div className="shrink-0 flex flex-col gap-2">
             <a
-              href="mailto:dpo@whatsnextph.com"
+              href="mailto:admin@whatsnextph.com"
               className="inline-flex items-center gap-2 rounded-xs bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-zinc-200 transition-colors"
             >
               <span>Contact DPO</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
             <span className="text-[11px] font-mono text-zinc-400 text-center select-all">
-              dpo@whatsnextph.com
+              admin@whatsnextph.com
             </span>
           </div>
         </div>

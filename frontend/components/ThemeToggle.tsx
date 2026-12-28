@@ -34,7 +34,7 @@ export const ThemeToggle: React.FC = () => {
 
   if (!mounted) {
     return (
-      <div className="h-9 w-9 rounded-full border border-zinc-200 bg-transparent" />
+      <div className="h-9 w-9 shrink-0 rounded-full border border-zinc-200 bg-transparent" />
     );
   }
 
@@ -45,7 +45,7 @@ export const ThemeToggle: React.FC = () => {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="relative flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50/80 text-zinc-800 transition-all duration-300 hover:border-zinc-950 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer overflow-hidden shadow-2xs"
+      className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50/80 text-zinc-800 transition-all duration-300 hover:border-zinc-950 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer overflow-hidden shadow-2xs"
     >
       <div className="relative h-4 w-4">
         {/* Sun Icon (light mode) */}

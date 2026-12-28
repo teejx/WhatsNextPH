@@ -160,7 +160,7 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
 
         {/* Column 3: Newsletter & Social Follow (4-Cols) */}
         <div className="lg:col-span-4 flex flex-col gap-6 border-t lg:border-t-0 border-zinc-200 dark:border-zinc-800 pt-6 lg:pt-0">
-          {/* Newsletter Box (Dark Landscape Background) */}
+          {process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === 'true' && (
           <div className="relative overflow-hidden rounded-xs bg-zinc-900 text-white p-7 sm:p-8 min-h-[310px] flex flex-col justify-between">
             {/* Atmospheric Background Image */}
             <Image
@@ -177,7 +177,7 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
                 Stay in the Loop
               </span>
               <h3 className="mt-2 font-sans text-2xl font-black text-white leading-tight">
-                Get the latest from NEXT PH
+                Get the latest from Whats Next PH
               </h3>
               <p className="mt-2 text-xs text-zinc-300 leading-relaxed">
                 Tech, lifestyle, travel and trending — straight to your inbox.
@@ -229,9 +229,10 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
               )}
             </div>
           </div>
+          )}
 
           {/* Follow Us & Hashtag */}
-          <div className="border-t border-zinc-200 dark:border-zinc-800 pt-4">
+          <div className={process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === 'true' ? 'border-t border-zinc-200 dark:border-zinc-800 pt-4' : ''}>
             <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
               Follow Us
             </span>
@@ -253,7 +254,7 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
               </a>
             </div>
             <span className="mt-3 block text-xs font-bold text-zinc-900 dark:text-zinc-100 tracking-wider">
-              #WhatsNEXTPH
+              #WhatsNextPH
             </span>
           </div>
         </div>

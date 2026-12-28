@@ -358,24 +358,26 @@ export default async function StoryDetailPage({ params }: StoryPageProps) {
                 </Link>
               </div>
 
-              {/* Newsletter Micro Box */}
-              <div className="rounded-xs border border-zinc-900 dark:border-zinc-800 bg-zinc-950 dark:bg-zinc-900 p-5 text-white">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-400 block mb-1">
-                  Newsletter
-                </span>
-                <h4 className="font-sans text-sm font-bold leading-tight">
-                  Stay Ahead of What&apos;s Next
-                </h4>
-                <p className="mt-1 text-[11px] text-zinc-400 leading-relaxed">
-                  Get the top dispatches delivered straight to your inbox daily.
-                </p>
-                <Link
-                  href="#newsletter-signup"
-                  className="mt-3 block text-center rounded-xs bg-white dark:bg-zinc-100 py-2 px-3 text-xs font-bold text-zinc-950 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-300"
-                >
-                  Subscribe Free
-                </Link>
-              </div>
+              {/* Newsletter Micro Box (hidden until NEXT_PUBLIC_NEWSLETTER_ENABLED=true) */}
+              {process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED === 'true' && (
+                <div className="rounded-xs border border-zinc-900 dark:border-zinc-800 bg-zinc-950 dark:bg-zinc-900 p-5 text-white">
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-400 block mb-1">
+                    Newsletter
+                  </span>
+                  <h4 className="font-sans text-sm font-bold leading-tight">
+                    Stay Ahead of What&apos;s Next
+                  </h4>
+                  <p className="mt-1 text-[11px] text-zinc-400 leading-relaxed">
+                    Get the top dispatches delivered straight to your inbox daily.
+                  </p>
+                  <Link
+                    href="#newsletter-signup"
+                    className="mt-3 block text-center rounded-xs bg-white dark:bg-zinc-100 py-2 px-3 text-xs font-bold text-zinc-950 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-300"
+                  >
+                    Subscribe Free
+                  </Link>
+                </div>
+              )}
             </div>
           </aside>
         </div>

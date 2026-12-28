@@ -177,14 +177,13 @@ class InMemoryRateLimiter {
 let upstashAvailable: boolean | null = null;
 
 async function createUpstashLimiter(config: RateLimitConfig) {
-  // Lazy-import to avoid build errors when the env vars are absent
   const { Ratelimit } = await import('@upstash/ratelimit');
-  const { Redis } = await import('@upstash/redis');
+  const { getRedisClient } = await import('./redis');
 
-  const redis = new Redis({
-    url: process.env.UPSTASH_REDIS_REST_URL!,
-    token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-  });
+  const redis = getRedisClient();
+  if (!redis) {
+    throw new Error('Upstash Redis credentials are not configured.');
+  }
 
   return new Ratelimit({
     redis,
@@ -227,15 +226,10 @@ function createRateLimiter(config: RateLimitConfig) {
           reset: Math.ceil(result.reset / 1000),
         };
       } catch (error) {
-        // If Redis is temporarily unreachable, fail open (allow the request)
-        // but log the error for observability
-        console.error(`[Rate Limit] Upstash error for ${config.prefix}:`, error);
-        return {
-          success: true,
-          limit: config.limit,
-          remaining: config.limit,
-          reset: Math.ceil(Date.now() / 1000) + config.windowSeconds,
-        };
+        // If Upstash is unreachable or hits its free-tier quota, fall back to
+        // the built-in in-memory sliding-window limiter so protection stays active
+        console.error(`[Rate Limit] Upstash error for ${config.prefix}, falling back to in-memory limiter:`, error);
+        return memoryLimiter.check(identifier);
       }
     }
 

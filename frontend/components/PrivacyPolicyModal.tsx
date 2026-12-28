@@ -196,7 +196,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               4. Your Rights Under Philippine Republic Act 10173
             </h4>
             <p className="mt-2">
-              Under the Data Privacy Act of 2012, you possess statutory rights including the Right to be Informed, the Right to Access, the Right to Object, and the Right to Erasure or Blocking. You may contact our editorial desk anytime at <span className="font-mono text-xs text-zinc-900 dark:text-zinc-100">privacy@whatsnextph.com</span> to exercise these rights.
+              Under the Data Privacy Act of 2012, you possess statutory rights including the Right to be Informed, the Right to Access, the Right to Object, and the Right to Erasure or Blocking. You may contact our editorial desk anytime at <span className="font-mono text-xs text-zinc-900 dark:text-zinc-100">admin@whatsnextph.com</span> to exercise these rights.
             </p>
           </div>
 

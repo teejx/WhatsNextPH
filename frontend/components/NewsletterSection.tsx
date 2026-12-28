@@ -57,6 +57,10 @@ export const NewsletterSection: React.FC = () => {
     }
   };
 
+  if (process.env.NEXT_PUBLIC_NEWSLETTER_ENABLED !== 'true') {
+    return null;
+  }
+
   return (
     <section
       aria-labelledby="newsletter-heading"
