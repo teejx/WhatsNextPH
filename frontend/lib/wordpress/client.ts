@@ -69,6 +69,18 @@ export function sanitizeHtml(rawHtml: string): string {
     return `<video ${updatedAttrs.trim()}>`;
   });
 
+  // 3b. Optimize inline <img> tags: enforce native lazy loading and async decoding
+  clean = clean.replace(/<img\b([^>]*?)(\s*\/?)>/gi, (match, attrs, selfClose) => {
+    let updatedAttrs = attrs;
+    if (!/\bloading=/i.test(updatedAttrs)) {
+      updatedAttrs += ' loading="lazy"';
+    }
+    if (!/\bdecoding=/i.test(updatedAttrs)) {
+      updatedAttrs += ' decoding="async"';
+    }
+    return `<img ${updatedAttrs.trim()}${selfClose}>`;
+  });
+
   // 4. Remove inline event handlers (onerror=, onclick=, onload=, etc.)
   clean = clean.replace(/\s+on\w+\s*=\s*(?:'[^']*'|"[^"]*"|[^\s>]+)/gi, '');
 
