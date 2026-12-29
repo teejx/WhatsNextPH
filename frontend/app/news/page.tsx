@@ -7,9 +7,10 @@ import { AdSlot } from '../../components/AdSlot';
 import { Pagination } from '../../components/Pagination';
 
 export const metadata: Metadata = {
-  title: 'News & National Dispatches',
+  title: 'News',
   description:
-    'Authoritative coverage of Philippine national news, geopolitical developments, infrastructure, policy breakthroughs, and public affairs.',
+    'Latest Philippine news, brand announcements, industry milestones, and national dispatches on WhatsNextPH.',
+  alternates: { canonical: '/news' },
 };
 
 export const revalidate = 300;

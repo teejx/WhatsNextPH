@@ -7,9 +7,10 @@ import { AdSlot } from '../../components/AdSlot';
 import { Pagination } from '../../components/Pagination';
 
 export const metadata: Metadata = {
-  title: 'Technology & Innovation in the Philippines',
+  title: 'Tech',
   description:
-    'Coverage of Philippine telecommunications, fintech, cloud adoption, space science, and digital infrastructure.',
+    'Latest smartphones, gadgets, AI, telecom, and technology launches in the Philippines on WhatsNextPH.',
+  alternates: { canonical: '/tech' },
 };
 
 export const revalidate = 300;

@@ -100,12 +100,46 @@ export const metadata: Metadata = {
     : {}),
   icons: {
     icon: [
-      { url: '/favicon.png', type: 'image/png' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
     ],
-    shortcut: '/favicon.png',
-    apple: '/favicon.png',
+    shortcut: '/favicon-48x48.png',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 };
+
+const SITELINK_SECTIONS = [
+  {
+    name: 'News',
+    description: 'Latest Philippine news, brand announcements, and national dispatches.',
+    url: `${siteUrl}/news`,
+  },
+  {
+    name: 'Tech',
+    description: 'Smartphones, gadgets, telecom, fintech, and technology news in the Philippines.',
+    url: `${siteUrl}/tech`,
+  },
+  {
+    name: 'Lifestyle',
+    description: 'Dining, wellness, home, events, and contemporary Filipino lifestyle stories.',
+    url: `${siteUrl}/lifestyle`,
+  },
+  {
+    name: 'Travel',
+    description: 'Hotels, resorts, staycations, and travel destinations across the Philippines.',
+    url: `${siteUrl}/travel`,
+  },
+  {
+    name: 'Trending',
+    description: 'Curated trending stories and highlights across the Philippines.',
+    url: `${siteUrl}/trending`,
+  },
+  {
+    name: 'About',
+    description: 'About WhatsNextPH — our editorial mission, coverage pillars, and team.',
+    url: `${siteUrl}/about`,
+  },
+];
 
 export default function RootLayout({
   children,
@@ -125,10 +159,13 @@ export default function RootLayout({
                   '@type': 'Organization',
                   '@id': `${siteUrl}/#organization`,
                   name: 'WhatsNextPH',
+                  alternateName: "What's Next PH",
                   url: siteUrl,
                   logo: {
                     '@type': 'ImageObject',
-                    url: `${siteUrl}/favicon.png`,
+                    url: `${siteUrl}/favicon-192x192.png`,
+                    width: 192,
+                    height: 192,
                   },
                 },
                 {
@@ -136,6 +173,7 @@ export default function RootLayout({
                   '@id': `${siteUrl}/#website`,
                   url: siteUrl,
                   name: 'WhatsNextPH',
+                  alternateName: ["What's Next PH", "WHAT'S NEXT PH"],
                   publisher: { '@id': `${siteUrl}/#organization` },
                   inLanguage: 'en-PH',
                   potentialAction: {
@@ -144,6 +182,12 @@ export default function RootLayout({
                     'query-input': 'required name=search_term_string',
                   },
                 },
+                ...SITELINK_SECTIONS.map((item) => ({
+                  '@type': 'SiteNavigationElement',
+                  name: item.name,
+                  description: item.description,
+                  url: item.url,
+                })),
               ],
             }),
           }}

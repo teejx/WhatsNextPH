@@ -7,9 +7,10 @@ import { AdSlot } from '../../components/AdSlot';
 import { Pagination } from '../../components/Pagination';
 
 export const metadata: Metadata = {
-  title: 'Contemporary Filipino Lifestyle & Culture',
+  title: 'Lifestyle',
   description:
-    'Essays on Philippine culinary evolution, design, literature, artisanal heritage, and contemporary urban life.',
+    'Dining, wellness, home, events, and contemporary Filipino lifestyle stories on WhatsNextPH.',
+  alternates: { canonical: '/lifestyle' },
 };
 
 export const revalidate = 300;

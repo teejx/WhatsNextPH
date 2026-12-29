@@ -6,9 +6,10 @@ import { NewsletterSection } from '../../components/NewsletterSection';
 import { AdSlot } from '../../components/AdSlot';
 
 export const metadata: Metadata = {
-  title: 'Trending Stories in the Philippines',
+  title: 'Trending',
   description:
-    'The most engaging and significant stories shaping contemporary discourse across the Philippines.',
+    'The most engaging and significant trending stories shaping contemporary discourse across the Philippines.',
+  alternates: { canonical: '/trending' },
 };
 
 export const revalidate = 120;

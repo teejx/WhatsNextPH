@@ -6,7 +6,8 @@ import { Laptop, Plane, Shirt, Radio, ShieldCheck, ArrowRight, Zap } from 'lucid
 export const metadata: Metadata = {
   title: 'About',
   description:
-    "Learn about WHAT'S NEXT PH, our editorial mission, coverage pillars, and dedication to modern Filipino digital journalism.",
+    'Learn about WhatsNextPH, our editorial mission, coverage pillars, and dedication to modern Filipino digital journalism.',
+  alternates: { canonical: '/about' },
 };
 
 const PILLARS = [

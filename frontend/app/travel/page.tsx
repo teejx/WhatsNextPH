@@ -7,9 +7,10 @@ import { AdSlot } from '../../components/AdSlot';
 import { Pagination } from '../../components/Pagination';
 
 export const metadata: Metadata = {
-  title: 'Archipelago Travel & Heritage Journeys',
+  title: 'Travel',
   description:
-    'Sustainable travel guides, cultural expeditions, and conservation initiatives across the Philippine islands.',
+    'Hotels, resorts, staycations, and travel destinations across the Philippines on WhatsNextPH.',
+  alternates: { canonical: '/travel' },
 };
 
 export const revalidate = 300;
