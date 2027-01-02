@@ -86,55 +86,63 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
     <section className="py-8 sm:py-10 border-t border-zinc-200 dark:border-zinc-800" aria-labelledby="latest-section-heading">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Column 1: LATEST List */}
-        <div className={newsletterEnabled ? 'lg:col-span-4' : 'lg:col-span-5'}>
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 mb-4">
-            <h2 id="latest-section-heading" className="font-sans text-base font-black tracking-widest uppercase text-zinc-950 dark:text-zinc-50">
+        <div className={newsletterEnabled ? 'lg:col-span-5' : 'lg:col-span-7'}>
+          <div className="flex items-center justify-between border-b-2 border-zinc-950 dark:border-zinc-100 pb-3.5 mb-4">
+            <h2 id="latest-section-heading" className="font-sans text-xl sm:text-2xl font-black tracking-widest uppercase text-zinc-950 dark:text-zinc-50">
               Latest
             </h2>
             <Link
               href="/trending"
-              className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-50 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-50 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
             >
               <span>View All</span>
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
-            {latestStories.slice(0, 4).map((story) => {
+          <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800">
+            {latestStories.slice(0, 5).map((story) => {
               const formattedDate = new Date(story.publishedAt).toLocaleDateString('en-US', {
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
               });
               return (
-                <article key={story.id} className="group flex gap-3.5 sm:gap-4 py-3.5 items-center">
+                <article key={story.id} className="group flex flex-col sm:flex-row gap-3.5 sm:gap-5 py-5 first:pt-2 sm:items-center">
                   <Link
                     href={`/story/${story.slug}`}
-                    className="relative h-16 w-16 sm:h-18 sm:w-18 shrink-0 overflow-hidden rounded-xs bg-zinc-100 dark:bg-zinc-800"
+                    className="relative aspect-[16/10] w-full sm:aspect-auto sm:h-36 sm:w-56 md:h-40 md:w-64 shrink-0 overflow-hidden rounded-xs bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
                   >
                     <Image
                       src={story.featuredImage.url}
                       alt={story.featuredImage.alt || story.title}
                       fill
                       unoptimized={isGifImage(story.featuredImage.url)}
-                      sizes="72px"
+                      sizes="(max-width: 640px) 100vw, 256px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </Link>
 
                   <div className="grow min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-                      {story.category.name}
-                    </span>
-                    <h3 className="mt-0.5 font-sans text-xs sm:text-sm font-bold leading-snug text-zinc-950 dark:text-zinc-50 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors line-clamp-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                        {story.category.name}
+                      </span>
+                      <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                        {formattedDate}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 font-sans text-base sm:text-lg font-extrabold leading-snug text-zinc-950 dark:text-zinc-50 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors line-clamp-2">
                       <Link href={`/story/${story.slug}`}>
                         {story.title}
                       </Link>
                     </h3>
-                    <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-                      {formattedDate}
-                    </span>
+                    {story.excerpt && (
+                      <p className="mt-1.5 hidden sm:line-clamp-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        {story.excerpt}
+                      </p>
+                    )}
                   </div>
                 </article>
               );
@@ -146,7 +154,7 @@ export const LatestGridSection: React.FC<LatestGridSectionProps> = ({
         </div>
 
         {/* Column 2: Editor Spotlight Feature */}
-        <div className={`${newsletterEnabled ? 'lg:col-span-4' : 'lg:col-span-7'} border-t lg:border-t-0 border-zinc-200 dark:border-zinc-800 pt-6 lg:pt-0`}>
+        <div className={`${newsletterEnabled ? 'lg:col-span-3' : 'lg:col-span-5'} border-t lg:border-t-0 border-zinc-200 dark:border-zinc-800 pt-6 lg:pt-0`}>
           <article className="group flex flex-col">
             <Link
               href={`/story/${spotlightStory.slug}`}

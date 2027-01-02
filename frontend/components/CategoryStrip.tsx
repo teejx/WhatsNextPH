@@ -36,33 +36,34 @@ const CATEGORIES = [
 
 export const CategoryStrip: React.FC = () => {
   return (
-    <section className="py-6" aria-label="Category Navigation">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+    <section className="py-4 sm:py-5" aria-label="Category Navigation">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
         {CATEGORIES.map((cat) => {
           const Icon = cat.icon;
           return (
             <Link
               key={cat.name}
               href={`/${cat.slug}`}
-              className="group relative h-28 sm:h-44 md:h-52 overflow-hidden rounded-xs bg-zinc-950 dark:bg-zinc-900 border border-transparent dark:border-zinc-800 flex flex-col items-center justify-center text-center p-3 sm:p-4 shadow-sm transition-colors hover:border-zinc-700"
+              className="group relative flex h-22 sm:h-24 md:h-26 items-end overflow-hidden rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:border-zinc-400 dark:hover:border-zinc-600"
             >
-              {/* Background Photographic Image with Dark Vignette */}
+              {/* Unfiltered Full-Bleed Background Photo */}
               <Image
                 src={cat.image}
                 alt={cat.alt}
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover opacity-35 transition-transform duration-700 ease-out group-hover:scale-108 group-hover:opacity-45"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/35 group-hover:from-black/70 group-hover:via-black/35 transition-colors" />
 
-              {/* Content: Icon, Title, Arrow */}
-              <div className="relative z-10 flex flex-col items-center gap-2.5 text-white">
-                <Icon className="h-7 w-7 text-white stroke-[1.6] transition-transform duration-300 group-hover:-translate-y-1" />
-                <span className="font-sans text-xs sm:text-sm font-black tracking-widest uppercase text-white">
-                  {cat.name}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5 text-zinc-300 transition-transform duration-300 group-hover:translate-x-1" />
+              {/* Full-Width Frosted Glass Footer Bar (Zero Dark Filter Over Photo) */}
+              <div className="relative z-10 flex w-full items-center justify-between gap-2 bg-white/80 dark:bg-zinc-950/75 backdrop-blur-md border-t border-white/50 dark:border-white/10 px-3 py-1.5 sm:px-3.5 sm:py-2 text-zinc-950 dark:text-white transition-colors group-hover:bg-white/95 dark:group-hover:bg-zinc-950/90">
+                <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                  <Icon className="h-3.5 w-3.5 shrink-0 stroke-[2]" />
+                  <span className="truncate font-sans text-[11px] sm:text-xs font-black tracking-widest uppercase">
+                    {cat.name}
+                  </span>
+                </div>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
               </div>
             </Link>
           );

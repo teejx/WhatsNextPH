@@ -69,11 +69,11 @@ export default async function HomePage() {
     latestFeed.articles.find((a) => !heroCarouselIds.has(a.id) && !seenHeroSidebarIds.has(a.id)) ||
     leadStory;
 
-  // 4 latest stories for lower section (excluding spotlight story)
+  // 5 latest stories for lower section (excluding spotlight story)
   const usedForSpotlight = new Set([spotlightStory.id]);
   const latestListStories = latestFeed.articles
     .filter((a) => !usedForSpotlight.has(a.id))
-    .slice(0, 4);
+    .slice(0, 5);
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
